@@ -1,5 +1,12 @@
+from pathlib import Path
 import re
+import sys
 import streamlit as st
+
+BASE_DIR = Path(__file__).resolve().parent
+if str(BASE_DIR) not in sys.path:
+    sys.path.insert(0, str(BASE_DIR))
+
 from analyzer import analyze_password
 from coach import explain_findings
 
